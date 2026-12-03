@@ -29,7 +29,7 @@
                 <div class="linea">
                   <span class="nombre">{{ p.nombre }}</span>
                   <span class="puntos"></span>
-                  <span class="precio">{{ p | precioIva | currency: 'EUR' }}</span>
+                  <span class="precio">{{ p.precio | currency: 'EUR' }}</span>
                 </div>
                 <p class="descripcion">{{ p.descripcion }}</p>
                 @if (p.alergenos.length || !p.disponible || pedir) {

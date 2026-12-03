@@ -34,8 +34,7 @@
       <tr>
         <th>Producto</th>
         <th>Categoría</th>
-        <th class="num">Precio sin IVA</th>
-        <th class="num">IVA</th>
+        <th class="num">Precio</th>
         <th>Alérgenos</th>
         <th>Disponible</th>
         @if (editar()) {
@@ -53,8 +52,7 @@
               <div class="muted small">{{ p.descripcion }}</div>
             </td>
             <td class="muted nowrap">{{ p.categoria }}</td>
-            <td class="num">{{ p.precioSinIva | currency: 'EUR' }}</td>
-            <td class="num muted">{{ p.iva }}%</td>
+            <td class="num">{{ p.precio | currency: 'EUR' }}</td>
             <td>
               <div class="tags">
                 @for (a of p.alergenos; track a) {

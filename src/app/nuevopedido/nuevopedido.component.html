@@ -28,7 +28,7 @@
               <th>Producto</th>
               <th>Categoría</th>
               <th>Alérgenos</th>
-              <th class="num">Precio sin IVA</th>
+              <th class="num">Precio</th>
               <th class="actions"></th>
             </tr>
           </thead>
@@ -48,7 +48,7 @@
                       }
                     </div>
                   </td>
-                  <td class="num">{{ p.precioSinIva | currency: 'EUR' }} <span class="soft small">+{{ p.iva }}%</span></td>
+                  <td class="num">{{ p.precio | currency: 'EUR' }}</td>
                   <td class="actions">
                     @if (p.disponible) {
                       <button class="btn">Añadir</button>

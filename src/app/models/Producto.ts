@@ -2,8 +2,7 @@ export interface Producto {
   id: number;
   nombre: string;
   descripcion: string;
-  precioSinIva: number;
-  iva: number;
+  precio: number; // PVP con IVA incluido
   disponible: boolean;
   activo: boolean;
   categoria: string;

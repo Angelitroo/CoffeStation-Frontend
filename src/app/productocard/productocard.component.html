@@ -7,7 +7,7 @@
       <p class="alergenos">{{ p.alergenos.join(' · ') }}</p>
     }
     <p class="precio">
-      {{ p | precioIva | currency: 'EUR' }}
+      {{ p.precio | currency: 'EUR' }}
       @if (!p.disponible) {
         <span class="sello">Agotado</span>
       }

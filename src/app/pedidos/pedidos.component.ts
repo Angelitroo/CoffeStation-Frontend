@@ -1,7 +1,7 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { SesionService } from '../servicios/sesion.service';
 import { RouterLink } from '@angular/router';
-import { PEDIDOS, ROL_ACTUAL } from '../mocks/mock-data';
 import { EstadobadgeComponent } from '../estadobadge/estadobadge.component';
 import { IconComponent } from '../icon/icon.component';
 
@@ -12,6 +12,7 @@ import { IconComponent } from '../icon/icon.component';
   styleUrl: './pedidos.component.scss',
 })
 export class PedidosComponent {
-  rol = ROL_ACTUAL;
-  pedidos = PEDIDOS;
+  private sesion = inject(SesionService);
+  // GET /pedidos: un cliente solo ve los suyos
+  pedidos = this.sesion.pedidosVisibles;
 }

@@ -1,6 +1,6 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { RANKING, VENTAS_SEMANA } from '../mocks/mock-data';
+import { RANKING, VENTAS_SEMANA } from '../datos/data';
 
 @Component({
   selector: 'app-informes',

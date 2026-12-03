@@ -1,6 +1,7 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component } from '@angular/core';
-import { PEDIDO_EJEMPLO, PRODUCTOS, ROL_ACTUAL } from '../mocks/mock-data';
+import { Component, inject } from '@angular/core';
+import { SesionService } from '../servicios/sesion.service';
+import { PEDIDO_EJEMPLO, PRODUCTOS } from '../datos/data';
 import { CartaComponent } from '../carta/carta.component';
 import { IconComponent } from '../icon/icon.component';
 
@@ -11,7 +12,8 @@ import { IconComponent } from '../icon/icon.component';
   styleUrl: './nuevopedido.component.scss',
 })
 export class NuevopedidoComponent {
-  rol = ROL_ACTUAL;
+  private sesion = inject(SesionService);
+  rol = this.sesion.rol;
   productos = PRODUCTOS;
   ticket = PEDIDO_EJEMPLO;
 }

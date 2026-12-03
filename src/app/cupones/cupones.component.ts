@@ -1,6 +1,6 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { CUPONES } from '../mocks/mock-data';
+import { CUPONES } from '../datos/data';
 
 @Component({
   selector: 'app-cupones',

@@ -6,8 +6,12 @@
       <span class="marca-nombre">CoffeStation</span>
     </a>
     <span class="spacer"></span>
-    <!-- Al panel de gestión siempre se entra por el login -->
-    <a routerLink="/login" class="entrar"><app-icon class="sm" name="user" /> Iniciar sesión</a>
+    <!-- Al panel se entra por el login; con sesión iniciada se vuelve directamente -->
+    @if (sesion.usuario(); as u) {
+      <a [routerLink]="sesion.inicio()" class="entrar"><app-icon class="sm" name="user" /> {{ u.nombreCompleto }}</a>
+    } @else {
+      <a routerLink="/login" class="entrar"><app-icon class="sm" name="user" /> Iniciar sesión</a>
+    }
   </div>
 </header>
 

@@ -26,7 +26,7 @@
       </tr>
     </thead>
     <tbody>
-      @for (p of pedidos; track p.id) {
+      @for (p of pedidos(); track p.id) {
         <tr>
           <td class="strong">#{{ p.numeroTurno }}</td>
           <td class="muted nowrap">{{ p.fecha | date: 'dd/MM/yy HH:mm' }}</td>
@@ -43,18 +43,17 @@
           <td><app-estadobadge [estado]="p.estado" /></td>
           <td class="actions">
             <a routerLink="/pedidos/{{ p.id }}" class="icon-btn" title="Ver detalle"><app-icon class="sm" name="eye" /></a>
-            @if (rol === 'ADMIN') {
-              <button class="icon-btn" title="Eliminar pedido"><app-icon class="sm" name="trash" /></button>
-            }
           </td>
         </tr>
+      } @empty {
+        <tr><td colspan="8" class="muted">No hay pedidos.</td></tr>
       }
     </tbody>
   </table>
 </div>
 
 <div class="table-foot">
-  <span class="muted">48 resultados</span>
+  <span class="muted">{{ pedidos().length }} resultados</span>
   <div class="pagination">
     <button aria-label="Anterior">‹</button>
     <button class="current">1</button>

@@ -1,7 +1,7 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { PEDIDOS_EN_CURSO, RANKING_TOP } from '../mocks/mock-data';
+import { PEDIDOS_EN_CURSO, RANKING_TOP } from '../datos/data';
 import { EstadobadgeComponent } from '../estadobadge/estadobadge.component';
 
 @Component({

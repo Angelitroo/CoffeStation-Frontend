@@ -8,10 +8,22 @@ import { Pedido } from '../models/Pedido';
 import { Producto } from '../models/Producto';
 import { ProductoRanking } from '../models/ProductoRanking';
 import { ResumenDia } from '../models/ResumenDia';
+import { Usuario } from '../models/Usuario';
 
-// Rol del usuario simulado. Cambiarlo a 'BARISTA' o 'CLIENTE' muestra u oculta
-// las acciones según los permisos (@PreAuthorize) del backend.
-export const ROL_ACTUAL: Rol = 'ADMIN';
+// Usuarios de prueba: según con cuál se inicie sesión se limitan las vistas
+// y acciones, igual que los permisos (@PreAuthorize) del backend.
+export const USUARIOS: Usuario[] = [
+  { id: 1, nombre: 'admin', password: 'admin123', nombreCompleto: 'Laura Martín', rol: 'ADMIN' },
+  { id: 2, nombre: 'barista', password: 'barista123', nombreCompleto: 'Carlos Ruiz', rol: 'BARISTA' },
+  { id: 3, nombre: 'cliente', password: 'cliente123', nombreCompleto: 'Lucía Fernández', dni: '12345678Z', rol: 'CLIENTE' },
+];
+
+// Etiquetas legibles de cada rol
+export const NOMBRE_ROL: Record<Rol, string> = {
+  ADMIN: 'Administrador',
+  BARISTA: 'Barista',
+  CLIENTE: 'Cliente',
+};
 
 // Fotografías de producto (en el backend llegarán como URL en Producto.imagen)
 const foto = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=70`;
@@ -129,6 +141,11 @@ export const PEDIDOS: Pedido[] = [
     ],
   },
 ];
+
+// Pedidos hechos por cada cliente (GET /pedidos: un cliente solo ve los suyos)
+export const PEDIDOS_DE_CLIENTE: Record<string, number[]> = {
+  cliente: [1346, 1342, 1340],
+};
 
 // ---------- Carta pública ----------
 // Favoritos de la casa: los más vendidos que hoy están disponibles

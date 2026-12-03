@@ -1,7 +1,8 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { SesionService } from '../servicios/sesion.service';
 import { RouterLink } from '@angular/router';
-import { ALERGENOS, CATEGORIAS, PRODUCTOS, ROL_ACTUAL } from '../mocks/mock-data';
+import { ALERGENOS, CATEGORIAS, PRODUCTOS } from '../datos/data';
 import { CartaComponent } from '../carta/carta.component';
 import { IconComponent } from '../icon/icon.component';
 
@@ -12,7 +13,8 @@ import { IconComponent } from '../icon/icon.component';
   styleUrl: './productos.component.scss',
 })
 export class ProductosComponent {
-  rol = ROL_ACTUAL;
+  private sesion = inject(SesionService);
+  rol = this.sesion.rol;
   productos = PRODUCTOS;
   categorias = CATEGORIAS;
   alergenos = ALERGENOS;

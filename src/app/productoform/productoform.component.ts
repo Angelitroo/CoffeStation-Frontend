@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ALERGENOS, CATEGORIAS } from '../mocks/mock-data';
+import { ALERGENOS, CATEGORIAS } from '../datos/data';
 import { IconComponent } from '../icon/icon.component';
 
 @Component({

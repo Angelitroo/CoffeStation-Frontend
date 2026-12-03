@@ -1,9 +1,11 @@
 import { Routes } from '@angular/router';
 import { MenuizquierdaComponent } from './menuizquierda/menuizquierda.component';
+import { rolGuard } from './servicios/rol.guard';
 
 // data.title  → título de la cabecera (data.tituloCliente, si existe, para el rol CLIENTE)
 // data.accion → botón principal de la cabecera; solo se muestra a los roles
 //               que el backend autoriza para esa operación (@PreAuthorize)
+// data.roles  → roles que pueden entrar en la vista (rolGuard); sin roles = cualquier usuario con sesión
 export const routes: Routes = [
   // Pantallas públicas (sin layout)
   {
@@ -28,11 +30,12 @@ export const routes: Routes = [
   {
     path: '',
     component: MenuizquierdaComponent,
+    canActivateChild: [rolGuard],
     children: [
       {
         path: 'dashboard',
         title: 'Hoy · CoffeStation',
-        data: { title: 'Hoy' },
+        data: { title: 'Hoy', roles: ['ADMIN'] }, // GET /informes/ventas-dia
         loadComponent: () => import('./dashboard/dashboard.component').then((m) => m.DashboardComponent),
       },
       {
@@ -48,14 +51,14 @@ export const routes: Routes = [
       {
         path: 'pedidos/:id',
         title: 'Detalle del pedido · CoffeStation',
-        data: { title: 'Detalle del pedido' },
+        data: { title: 'Detalle del pedido' }, // GET /pedidos/{id} (CLIENTE solo los propios)
         loadComponent: () =>
           import('./pedidodetalle/pedidodetalle.component').then((m) => m.PedidodetalleComponent),
       },
       {
         path: 'nuevo-pedido',
         title: 'Nuevo pedido · CoffeStation',
-        data: { title: 'Nuevo pedido' },
+        data: { title: 'Nuevo pedido', roles: ['BARISTA', 'CLIENTE'] }, // POST /pedidos
         loadComponent: () => import('./nuevopedido/nuevopedido.component').then((m) => m.NuevopedidoComponent),
       },
       {
@@ -72,14 +75,14 @@ export const routes: Routes = [
       {
         path: 'productos/nuevo',
         title: 'Nuevo producto · CoffeStation',
-        data: { title: 'Nuevo producto' },
+        data: { title: 'Nuevo producto', roles: ['ADMIN'] }, // POST /productos
         loadComponent: () =>
           import('./productoform/productoform.component').then((m) => m.ProductoformComponent),
       },
       {
         path: 'productos/:id/editar',
         title: 'Editar producto · CoffeStation',
-        data: { title: 'Editar producto' },
+        data: { title: 'Editar producto', roles: ['ADMIN'] }, // PUT /productos/{id}
         loadComponent: () =>
           import('./productoform/productoform.component').then((m) => m.ProductoformComponent),
       },
@@ -92,17 +95,17 @@ export const routes: Routes = [
       {
         path: 'cupones',
         title: 'Cupones · CoffeStation',
-        data: { title: 'Cupones' },
+        data: { title: 'Cupones', roles: ['ADMIN'] }, // POST /cupones
         loadComponent: () => import('./cupones/cupones.component').then((m) => m.CuponesComponent),
       },
       {
         path: 'informes',
         title: 'Informes · CoffeStation',
-        data: { title: 'Informes' },
+        data: { title: 'Informes', roles: ['ADMIN'] }, // GET /informes/*
         loadComponent: () => import('./informes/informes.component').then((m) => m.InformesComponent),
       },
     ],
   },
 
-  { path: '**', redirectTo: 'pedidos' },
+  { path: '**', redirectTo: '' },
 ];

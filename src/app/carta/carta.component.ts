@@ -1,7 +1,7 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CATEGORIAS, PRODUCTOS } from '../mocks/mock-data';
+import { CATEGORIAS, PRODUCTOS } from '../datos/data';
 import { IconComponent } from '../icon/icon.component';
 import { PrecioivaPipe } from '../pipes/precioiva.pipe';
 

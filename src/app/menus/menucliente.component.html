@@ -1,0 +1,51 @@
+<div class="layout" [class.menu-abierto]="menuAbierto">
+  <aside class="sidebar" (click)="menuAbierto = false">
+    <a routerLink="/cliente/pedidos" class="brand">
+      <span class="brand-mark">C</span>
+      <span>
+        <span class="brand-name">CoffeStation</span>
+        <span class="brand-sub">Cafetería</span>
+      </span>
+    </a>
+
+    <nav class="nav">
+      <a class="nav-item" routerLink="/cliente/pedidos" routerLinkActive="active">
+        <app-icon name="pedidos" /> Mis pedidos
+        @if (enCurso) {
+          <span class="count">{{ enCurso }}</span>
+        }
+      </a>
+      <a class="nav-item" routerLink="/cliente/nuevo-pedido" routerLinkActive="active"><app-icon name="bag" /> Nuevo pedido</a>
+      <a class="nav-item" routerLink="/cliente/carta" routerLinkActive="active"><app-icon name="coffee" /> Carta</a>
+      <a class="nav-item" routerLink="/cliente/categorias" routerLinkActive="active"><app-icon name="tag" /> Categorías</a>
+    </nav>
+
+    <span class="spacer"></span>
+
+    <a routerLink="/" class="nav-item carta-publica"><app-icon name="eye" /> Ver carta pública</a>
+    <a routerLink="/login" class="btn btn-block"><app-icon class="sm" name="logout" /> Cerrar sesión</a>
+  </aside>
+
+  <div class="backdrop" (click)="menuAbierto = false"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" (click)="menuAbierto = true" aria-label="Abrir menú">
+        <app-icon name="menu" />
+      </button>
+      <h1>{{ pagina()['title'] }}</h1>
+      <span class="spacer"></span>
+
+      @if (pagina()['accion']; as accion) {
+        <a [routerLink]="accion.ruta" class="btn btn-primary"><app-icon class="sm" name="plus" /> {{ accion.texto }}</a>
+      }
+      <button class="icon-btn ayuda" aria-label="Ayuda"><app-icon name="help" /></button>
+      <button class="icon-btn" aria-label="Notificaciones"><app-icon name="bell" /></button>
+      <span class="avatar" title="Lucía Fernández · Cliente">LF</span>
+    </header>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

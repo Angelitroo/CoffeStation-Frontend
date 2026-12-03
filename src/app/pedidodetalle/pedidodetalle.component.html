@@ -1,7 +1,7 @@
 <!-- GET /pedidos/{id} -->
 @if (pedido(); as pedido) {
   <div class="cabecera">
-    <a routerLink="/pedidos" class="muted small row"><app-icon class="sm" name="back" /> Pedidos</a>
+    <a routerLink=".." class="muted small row"><app-icon class="sm" name="back" /> Pedidos</a>
     <div class="row titulo">
       <h2>Turno #{{ pedido.numeroTurno }}</h2>
       <app-estadobadge [estado]="pedido.estado" />
@@ -51,7 +51,7 @@
     </section>
 
     <!-- PATCH /pedidos/{id}/estado (ADMIN, BARISTA) -->
-    @if (rol() !== 'CLIENTE') {
+    @if (cambiarEstado()) {
       <aside class="acciones">
         <div class="section-head"><h2>Estado</h2></div>
         <div class="field">
@@ -72,7 +72,7 @@
 } @else {
   <!-- Pedido inexistente o de otro cliente -->
   <div class="cabecera">
-    <a routerLink="/pedidos" class="muted small row"><app-icon class="sm" name="back" /> Pedidos</a>
+    <a routerLink=".." class="muted small row"><app-icon class="sm" name="back" /> Pedidos</a>
     <h2>Pedido no encontrado</h2>
     <p class="muted small">No existe o no tienes permiso para verlo.</p>
   </div>

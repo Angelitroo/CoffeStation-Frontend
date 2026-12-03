@@ -5,7 +5,7 @@
       <tr>
         <th>Categoría</th>
         <th>Estado</th>
-        @if (rol() !== 'CLIENTE') {
+        @if (gestionar()) {
           <th>Productos disponibles</th>
         }
       </tr>
@@ -21,7 +21,7 @@
               <span class="status">Inactiva</span>
             }
           </td>
-          @if (rol() !== 'CLIENTE') {
+          @if (gestionar()) {
             <!-- PATCH /categorias/actualizar/disponibilidad/{id} (ADMIN, BARISTA) -->
             <td>
               <label class="switch"><input type="checkbox" [checked]="c.estado" aria-label="Disponibilidad de {{ c.nombre }}" /><span></span></label>
@@ -33,6 +33,6 @@
   </table>
 </div>
 
-@if (rol() !== 'CLIENTE') {
+@if (gestionar()) {
   <p class="hint nota">Desactivar la disponibilidad marca como agotados todos los productos de la categoría.</p>
 }

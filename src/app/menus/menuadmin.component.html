@@ -1,0 +1,54 @@
+<div class="layout" [class.menu-abierto]="menuAbierto">
+  <aside class="sidebar" (click)="menuAbierto = false">
+    <a routerLink="/admin/dashboard" class="brand">
+      <span class="brand-mark">C</span>
+      <span>
+        <span class="brand-name">CoffeStation</span>
+        <span class="brand-sub">Cafetería</span>
+      </span>
+    </a>
+
+    <nav class="nav">
+      <a class="nav-item" routerLink="/admin/dashboard" routerLinkActive="active"><app-icon name="dashboard" /> Hoy</a>
+      <a class="nav-item" routerLink="/admin/pedidos" routerLinkActive="active">
+        <app-icon name="pedidos" /> Pedidos <span class="count">{{ enCurso }}</span>
+      </a>
+      <a class="nav-item" routerLink="/admin/productos" routerLinkActive="active"><app-icon name="coffee" /> Productos</a>
+      <a class="nav-item" routerLink="/admin/categorias" routerLinkActive="active"><app-icon name="tag" /> Categorías</a>
+    </nav>
+
+    <div class="nav-group">Administración</div>
+    <nav class="nav">
+      <a class="nav-item" routerLink="/admin/cupones" routerLinkActive="active"><app-icon name="ticket" /> Cupones</a>
+      <a class="nav-item" routerLink="/admin/informes" routerLinkActive="active"><app-icon name="chart" /> Informes</a>
+    </nav>
+
+    <span class="spacer"></span>
+
+    <a routerLink="/" class="nav-item carta-publica"><app-icon name="eye" /> Ver carta pública</a>
+    <a routerLink="/login" class="btn btn-block"><app-icon class="sm" name="logout" /> Cerrar sesión</a>
+  </aside>
+
+  <div class="backdrop" (click)="menuAbierto = false"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" (click)="menuAbierto = true" aria-label="Abrir menú">
+        <app-icon name="menu" />
+      </button>
+      <h1>{{ pagina()['title'] }}</h1>
+      <span class="spacer"></span>
+
+      @if (pagina()['accion']; as accion) {
+        <a [routerLink]="accion.ruta" class="btn btn-primary"><app-icon class="sm" name="plus" /> {{ accion.texto }}</a>
+      }
+      <button class="icon-btn ayuda" aria-label="Ayuda"><app-icon name="help" /></button>
+      <button class="icon-btn" aria-label="Notificaciones"><app-icon name="bell" /></button>
+      <span class="avatar" title="Laura Martín · Administrador">LM</span>
+    </header>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

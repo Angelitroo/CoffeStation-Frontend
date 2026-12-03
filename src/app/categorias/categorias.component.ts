@@ -1,5 +1,4 @@
-import { Component, inject } from '@angular/core';
-import { SesionService } from '../servicios/sesion.service';
+import { Component, input } from '@angular/core';
 import { CATEGORIAS } from '../datos/data';
 
 @Component({
@@ -8,7 +7,8 @@ import { CATEGORIAS } from '../datos/data';
   styleUrl: './categorias.component.scss',
 })
 export class CategoriasComponent {
-  private sesion = inject(SesionService);
-  rol = this.sesion.rol;
+  // data.gestionar (ADMIN, BARISTA): cambiar la disponibilidad de cada categoría
+  gestionar = input(false);
+
   categorias = CATEGORIAS;
 }

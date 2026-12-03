@@ -23,7 +23,7 @@
     <div class="section-head">
       <h2>Pedidos en curso</h2>
       <span class="spacer"></span>
-      <a routerLink="/pedidos" class="link small">Ver todos</a>
+      <a routerLink="/admin/pedidos" class="link small">Ver todos</a>
     </div>
     <div class="table-wrap">
       <table class="table">
@@ -39,7 +39,7 @@
         <tbody>
           @for (p of pedidos; track p.id) {
             <tr>
-              <td><a routerLink="/pedidos/{{ p.id }}" class="strong link">#{{ p.numeroTurno }}</a></td>
+              <td><a routerLink="/admin/pedidos/{{ p.id }}" class="strong link">#{{ p.numeroTurno }}</a></td>
               <td class="muted">{{ p.fecha | date: 'HH:mm' }}</td>
               <td class="num">{{ p.lineas.length }}</td>
               <td class="num">{{ p.total | currency: 'EUR' }}</td>
@@ -67,6 +67,6 @@
         </li>
       }
     </ol>
-    <a routerLink="/informes" class="link small">Ver informes</a>
+    <a routerLink="/admin/informes" class="link small">Ver informes</a>
   </section>
 </div>

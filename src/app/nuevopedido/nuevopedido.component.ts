@@ -1,6 +1,5 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
-import { SesionService } from '../servicios/sesion.service';
+import { Component, input } from '@angular/core';
 import { PEDIDO_EJEMPLO, PRODUCTOS } from '../datos/data';
 import { CartaComponent } from '../carta/carta.component';
 import { IconComponent } from '../icon/icon.component';
@@ -12,8 +11,9 @@ import { IconComponent } from '../icon/icon.component';
   styleUrl: './nuevopedido.component.scss',
 })
 export class NuevopedidoComponent {
-  private sesion = inject(SesionService);
-  rol = this.sesion.rol;
+  // data.cliente: el cliente pide desde la carta; el barista, desde la tabla de productos
+  cliente = input(false);
+
   productos = PRODUCTOS;
   ticket = PEDIDO_EJEMPLO;
 }

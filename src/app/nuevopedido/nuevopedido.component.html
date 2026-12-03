@@ -1,5 +1,5 @@
 <div class="split">
-  @if (rol() === 'CLIENTE') {
+  @if (cliente()) {
     <section>
       <app-carta [pedir]="true" />
     </section>
@@ -68,7 +68,7 @@
   <!-- POST /pedidos/crear -->
   <aside class="ticket">
     <div class="section-head">
-      <h2>{{ rol() === 'CLIENTE' ? 'Tu pedido' : 'Pedido' }}</h2>
+      <h2>{{ cliente() ? 'Tu pedido' : 'Pedido' }}</h2>
       <span class="spacer"></span>
       <span class="muted small">{{ ticket.lineas.length }} líneas</span>
     </div>

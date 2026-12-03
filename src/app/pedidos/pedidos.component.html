@@ -42,7 +42,7 @@
           </td>
           <td><app-estadobadge [estado]="p.estado" /></td>
           <td class="actions">
-            <a routerLink="/pedidos/{{ p.id }}" class="icon-btn" title="Ver detalle"><app-icon class="sm" name="eye" /></a>
+            <a routerLink="{{ p.id }}" class="icon-btn" title="Ver detalle"><app-icon class="sm" name="eye" /></a>
           </td>
         </tr>
       } @empty {

@@ -1,9 +1,9 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
-import { SesionService } from '../servicios/sesion.service';
+import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EstadobadgeComponent } from '../estadobadge/estadobadge.component';
 import { IconComponent } from '../icon/icon.component';
+import { Pedido } from '../models/Pedido';
 
 @Component({
   selector: 'app-pedidos',
@@ -12,7 +12,6 @@ import { IconComponent } from '../icon/icon.component';
   styleUrl: './pedidos.component.scss',
 })
 export class PedidosComponent {
-  private sesion = inject(SesionService);
-  // GET /pedidos: un cliente solo ve los suyos
-  pedidos = this.sesion.pedidosVisibles;
+  // data.pedidos — GET /pedidos: un cliente solo ve los suyos
+  pedidos = input.required<Pedido[]>();
 }

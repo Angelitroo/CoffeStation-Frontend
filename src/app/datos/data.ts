@@ -142,10 +142,12 @@ export const PEDIDOS: Pedido[] = [
   },
 ];
 
-// Pedidos hechos por cada cliente (GET /pedidos: un cliente solo ve los suyos)
-export const PEDIDOS_DE_CLIENTE: Record<string, number[]> = {
-  cliente: [1346, 1342, 1340],
-};
+// Pedidos del cliente de prueba (GET /pedidos: un cliente solo ve los suyos)
+export const PEDIDOS_CLIENTE: Pedido[] = PEDIDOS.filter((p) => [1346, 1342, 1340].includes(p.id));
+
+// Número de pedidos pendientes, en preparación o listos (contador del menú)
+export const contarEnCurso = (pedidos: Pedido[]) =>
+  pedidos.filter((p) => ['PENDIENTE', 'EN_PREPARACION', 'LISTO'].includes(p.estado)).length;
 
 // ---------- Carta pública ----------
 // Favoritos de la casa: los más vendidos que hoy están disponibles

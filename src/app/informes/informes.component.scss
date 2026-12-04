@@ -1,3 +1,5 @@
+@use '../../theme/responsive' as *;
+
 .bloque {
   margin-top: 32px;
 }
@@ -9,7 +11,7 @@
   height: 260px;
 }
 
-.col {
+.dia {
   flex: 1;
   min-width: 0;
   height: 100%;
@@ -35,13 +37,13 @@
 }
 
 // Altura de cada día (proporcional al total del ejemplo); el último es hoy
-.col:nth-child(1) .columna { height: 71%; }
-.col:nth-child(2) .columna { height: 62%; }
-.col:nth-child(3) .columna { height: 66%; }
-.col:nth-child(4) .columna { height: 85%; }
-.col:nth-child(5) .columna { height: 100%; }
-.col:nth-child(6) .columna { height: 92%; }
-.col:nth-child(7) .columna { height: 31%; background: var(--primary); }
+.dia:nth-child(1) .columna { height: 71%; }
+.dia:nth-child(2) .columna { height: 62%; }
+.dia:nth-child(3) .columna { height: 66%; }
+.dia:nth-child(4) .columna { height: 85%; }
+.dia:nth-child(5) .columna { height: 100%; }
+.dia:nth-child(6) .columna { height: 92%; }
+.dia:nth-child(7) .columna { height: 31%; background: var(--primary); }
 
 .rango {
   margin-bottom: 6px;
@@ -50,4 +52,18 @@
 .rango .input {
   flex: 1;
   min-width: 0;
+}
+
+// Móvil: gráfico más bajo y columnas más juntas
+@include media-breakpoint-down(sm) {
+  .chart {
+    gap: 4px;
+    height: 200px;
+  }
+
+  .dia .small,
+  .dia .muted {
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
 }

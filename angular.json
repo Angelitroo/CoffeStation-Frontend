@@ -30,7 +30,12 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/global.scss", "src/theme/variables.scss"]
+            "styles": ["src/theme/bootstrap.scss", "src/global.scss", "src/theme/variables.scss"],
+            "stylePreprocessorOptions": {
+              "sass": {
+                "silenceDeprecations": ["import", "global-builtin", "color-functions", "if-function"]
+              }
+            }
           },
           "configurations": {
             "production": {

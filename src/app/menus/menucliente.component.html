@@ -30,16 +30,18 @@
 
   <div class="main">
     <header class="topbar">
-      <button class="icon-btn menu-btn" (click)="menuAbierto = true" aria-label="Abrir menú">
+      <button class="icon-btn menu-btn d-lg-none" (click)="menuAbierto = true" aria-label="Abrir menú">
         <app-icon name="menu" />
       </button>
-      <h1>{{ pagina()['title'] }}</h1>
+      <h1 class="text-truncate">{{ pagina()['title'] }}</h1>
       <span class="spacer"></span>
 
       @if (pagina()['accion']; as accion) {
-        <a [routerLink]="accion.ruta" class="btn btn-primary"><app-icon class="sm" name="plus" /> {{ accion.texto }}</a>
+        <a [routerLink]="accion.ruta" class="btn btn-primary" [attr.aria-label]="accion.texto"
+          ><app-icon class="sm" name="plus" /> <span class="d-none d-sm-inline">{{ accion.texto }}</span></a
+        >
       }
-      <button class="icon-btn ayuda" aria-label="Ayuda"><app-icon name="help" /></button>
+      <button class="icon-btn ayuda d-none d-md-inline-grid" aria-label="Ayuda"><app-icon name="help" /></button>
       <button class="icon-btn" aria-label="Notificaciones"><app-icon name="bell" /></button>
       <span class="avatar" title="Lucía Fernández · Cliente">LF</span>
     </header>

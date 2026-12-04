@@ -1,26 +1,26 @@
 <!-- GET /informe/resumen/{fecha} -->
-<div class="section-head">
+<div class="section-head flex-wrap">
   <h2>Resumen del día</h2>
   <span class="spacer"></span>
   <input type="date" class="input" value="2026-11-17" aria-label="Fecha" />
 </div>
-<div class="figures">
-  <div class="figure">
+<div class="figures row g-0">
+  <div class="figure col-12 col-md">
     <div class="muted small">Pedidos</div>
     <div class="value">48</div>
   </div>
-  <div class="figure">
+  <div class="figure col-12 col-md">
     <div class="muted small">Base imponible</div>
     <div class="value">289,45 €</div>
   </div>
-  <div class="figure">
+  <div class="figure col-12 col-md">
     <div class="muted small">Total</div>
     <div class="value">318,40 €</div>
   </div>
 </div>
 
-<div class="split bloque">
-  <section>
+<div class="split row g-0 align-items-start bloque">
+  <section class="col-12 col-xl">
     <div class="section-head">
       <h2>Últimos 7 días</h2>
       <span class="spacer"></span>
@@ -28,7 +28,7 @@
     </div>
     <div class="chart">
       @for (d of semana; track d.fecha) {
-        <div class="col">
+        <div class="dia">
           <span class="muted small">{{ d.total | currency: 'EUR' : 'symbol' : '1.0-0' }}</span>
           <div class="area"><div class="columna"></div></div>
           <span class="small">{{ d.fecha | date: 'EEE d' }}</span>
@@ -38,9 +38,9 @@
   </section>
 
   <!-- GET /informe/ranking?fechaMinima=&fechaMaxima= -->
-  <section>
+  <section class="col-12 col-xl-auto">
     <div class="section-head"><h2>Más vendidos</h2></div>
-    <div class="row rango">
+    <div class="d-flex align-items-center gap-2 rango">
       <input type="date" class="input" value="2026-11-01" aria-label="Desde" />
       <span class="soft">–</span>
       <input type="date" class="input" value="2026-11-17" aria-label="Hasta" />

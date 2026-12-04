@@ -1,5 +1,5 @@
 <div class="carta">
-  <header class="intro">
+  <header class="intro flex-wrap">
     <div>
       <h2>Nuestra carta</h2>
       <p class="muted">Precios con IVA incluido.</p>
@@ -22,10 +22,10 @@
     @if (c.estado) {
       <section class="seccion" id="cat-{{ c.id }}">
         <h3>{{ c.nombre }}</h3>
-        <ul class="platos">
+        <ul class="platos row gx-5">
           @for (p of productos; track p.id) {
             @if (p.activo && p.categoria === c.nombre) {
-              <li class="plato">
+              <li class="plato col-12 col-md-6">
                 <div class="linea">
                   <span class="nombre">{{ p.nombre }}</span>
                   <span class="puntos"></span>

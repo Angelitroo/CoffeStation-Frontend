@@ -1,3 +1,5 @@
+@use '../../theme/responsive' as *;
+
 // La carta pública no usa el layout interno: fondo cálido, tipografía de carta impresa
 :host {
   display: block;
@@ -254,11 +256,8 @@ h1 {
   scroll-margin-top: calc(var(--cabecera) + 60px);
 }
 
-.rejilla {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-  column-gap: 48px;
-}
+// La rejilla de productos usa Bootstrap: .row.gx-5 + .col-12.col-lg-6
+// (una columna en móvil/tablet, dos desde 992px)
 
 .pie {
   display: flex;
@@ -305,7 +304,7 @@ h1 {
 }
 
 // ---------- Móvil ----------
-@media (max-width: 640px) {
+@include media-breakpoint-down(md) {
   .contenedor {
     padding: 0 16px;
   }
@@ -338,9 +337,5 @@ h1 {
 
   .titulo-bloque {
     margin-bottom: 4px;
-  }
-
-  .rejilla {
-    grid-template-columns: minmax(0, 1fr);
   }
 }

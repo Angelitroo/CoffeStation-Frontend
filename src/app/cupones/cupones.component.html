@@ -1,6 +1,6 @@
-<div class="split">
+<div class="split row g-0 align-items-start">
   <!-- GET /cupones · GET /cupones/usos/{codigo} (ADMIN) -->
-  <section>
+  <section class="col-12 col-xl">
     <div class="table-wrap">
       <table class="table">
         <thead>
@@ -45,22 +45,22 @@
   </section>
 
   <!-- POST /cupones/crear (ADMIN) -->
-  <aside>
+  <aside class="col-12 col-xl-auto">
     <form class="formulario">
       <div class="section-head"><h2>Nuevo cupón</h2></div>
       <div class="field">
         <label for="codigo">Código</label>
         <input id="codigo" class="input code" maxlength="30" />
       </div>
-      <div class="dos">
-        <div class="field">
+      <div class="row gx-2">
+        <div class="field col-6">
           <label for="tipo">Tipo</label>
           <select id="tipo" class="select">
             <option value="PORCENTAJE">Porcentaje</option>
             <option value="IMPORTE_FIJO">Importe fijo</option>
           </select>
         </div>
-        <div class="field">
+        <div class="field col-6">
           <label for="valor">Valor</label>
           <input id="valor" type="number" min="0" step="0.01" class="input" />
         </div>
@@ -73,12 +73,12 @@
         <label for="fin">Fecha de fin</label>
         <input id="fin" type="datetime-local" class="input" />
       </div>
-      <div class="dos">
-        <div class="field">
+      <div class="row gx-2">
+        <div class="field col-6">
           <label for="usos">Usos máximos</label>
           <input id="usos" type="number" min="1" class="input" />
         </div>
-        <div class="field">
+        <div class="field col-6">
           <label for="minimo">Importe mínimo (€)</label>
           <input id="minimo" type="number" min="0" step="0.01" class="input" />
         </div>

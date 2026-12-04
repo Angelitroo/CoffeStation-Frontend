@@ -1,0 +1,17 @@
+// Bootstrap 5 (solo la parte de maquetación).
+// Se importan la rejilla (.row / .col-*) y las utilidades (d-*, gap-*, text-truncate...).
+// No se importan reboot ni componentes (botones, tablas, formularios...) para no
+// sustituir los estilos propios de CoffeStation (.btn, .table, .input...).
+
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/utilities';
+
+@import 'bootstrap/scss/root';
+@import 'bootstrap/scss/containers';
+@import 'bootstrap/scss/grid';
+@import 'bootstrap/scss/helpers';
+@import 'bootstrap/scss/utilities/api';

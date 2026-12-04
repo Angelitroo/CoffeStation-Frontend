@@ -1,3 +1,18 @@
+@use '../../theme/responsive' as *;
+
 .precio .input {
   width: 84px;
+}
+
+// Móvil: el rango de precio ocupa su propia fila
+@include media-breakpoint-down(md) {
+  .precio {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+
+  .precio .input {
+    flex: 1;
+    width: 0;
+  }
 }

@@ -1,3 +1,5 @@
+@use '../../theme/responsive' as *;
+
 .carta {
   max-width: 900px;
 }
@@ -5,12 +7,12 @@
 .intro {
   display: flex;
   align-items: flex-end;
-  gap: 16px;
+  gap: 12px 16px;
   margin-bottom: 18px;
 }
 
 .intro div {
-  flex: 1;
+  flex: 1 1 220px;
 }
 
 .intro h2 {
@@ -58,17 +60,17 @@
   color: var(--text-muted);
 }
 
+// Rejilla de Bootstrap: .row.gx-5 + .col-12.col-md-6 (2 columnas desde 768px)
 .platos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 44px;
-  margin: 0;
+  margin-top: 0;
+  margin-bottom: 0;
   padding: 0;
   list-style: none;
 }
 
 .plato {
-  padding: 16px 0;
+  padding-top: 16px;
+  padding-bottom: 16px;
   border-bottom: 1px dashed var(--border);
 }
 
@@ -145,8 +147,8 @@
   color: var(--text-soft);
 }
 
-@media (max-width: 720px) {
-  .platos {
-    grid-template-columns: minmax(0, 1fr);
+@include media-breakpoint-down(md) {
+  .intro h2 {
+    font-size: 20px;
   }
 }

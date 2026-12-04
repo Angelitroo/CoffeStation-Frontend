@@ -1,0 +1,14 @@
+// Breakpoints de Bootstrap 5 para usar en los estilos de cada componente.
+// No genera CSS: solo expone variables, funciones y mixins.
+//
+//   @use '../../theme/responsive' as *;
+//   @include media-breakpoint-down(md) { ... }   // < 768px  (móvil)
+//   @include media-breakpoint-down(lg) { ... }   // < 992px  (tablet)
+//   @include media-breakpoint-up(xxl) { ... }    // ≥ 1400px (pantallas grandes)
+//
+// Breakpoints: sm 576 · md 768 · lg 992 · xl 1200 · xxl 1400
+
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';

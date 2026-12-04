@@ -1,3 +1,5 @@
+@use '../../theme/responsive' as *;
+
 .destacados {
   padding-top: 44px;
 }
@@ -88,7 +90,7 @@
   }
 }
 
-@media (max-width: 640px) {
+@include media-breakpoint-down(md) {
   .destacados {
     padding-top: 32px;
   }

@@ -1,3 +1,5 @@
+@use '../../theme/responsive' as *;
+
 // Fila de un producto agotado (sin disponibilidad)
 tr:has(.agotado) td {
   color: var(--text-soft);
@@ -50,7 +52,8 @@ tr:has(.agotado) td {
   min-width: 0;
 }
 
-@media (max-width: 1080px) {
+// Por debajo de xl el ticket va debajo de la carta y deja de ser fijo
+@include media-breakpoint-down(xl) {
   .split > .ticket {
     position: static;
   }

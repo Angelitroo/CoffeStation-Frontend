@@ -1,5 +1,7 @@
 /* Estilos globales de CoffeStation (compartidos por todas las páginas) */
 
+@use 'theme/responsive' as *;
+
 *,
 *::before,
 *::after {
@@ -66,12 +68,6 @@ textarea {
 
 .nowrap {
   white-space: nowrap;
-}
-
-.row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
 }
 
 .spacer {
@@ -219,6 +215,18 @@ textarea {
   margin-bottom: 16px;
 }
 
+// Móvil: el buscador ocupa toda la fila y los filtros se reparten el ancho
+@include media-breakpoint-down(md) {
+  .toolbar > * {
+    flex: 1 1 auto;
+  }
+
+  .toolbar .search {
+    flex-basis: 100%;
+    width: 100%;
+  }
+}
+
 // ---------- Campos de formulario ----------
 .input,
 .select,
@@ -247,6 +255,15 @@ textarea {
 .select:focus,
 .textarea:focus {
   border-color: var(--text);
+}
+
+// Móvil: 16px evita que iOS haga zoom al enfocar un campo
+@include media-breakpoint-down(md) {
+  .input,
+  .select,
+  .textarea {
+    font-size: 16px;
+  }
 }
 
 .search {
@@ -451,58 +468,78 @@ textarea {
   font-weight: 600;
 }
 
-// Columnas: contenido principal + columna lateral separada por una línea
-.split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 0;
-  align-items: start;
+// Columnas: contenido principal + columna lateral separada por una línea.
+// Se usa con la rejilla de Bootstrap:
+//   <div class="split row g-0 align-items-start">
+//     <section class="col-12 col-xl">…</section>
+//     <aside class="col-12 col-xl-auto">…</aside>
+//   </div>
+// En pantallas xl (≥ 1200px) van en dos columnas; por debajo, una debajo de otra.
+.split > :last-child:not(:only-child) {
+  padding-top: 28px;
+  margin-top: 28px;
+  border-top: 1px solid var(--border);
 }
 
-.split > :first-child {
-  padding-right: 28px;
-}
-
-.split > :last-child {
-  padding-left: 28px;
-  border-left: 1px solid var(--border);
-  min-height: 100%;
-}
-
-@media (max-width: 1080px) {
-  .split {
-    grid-template-columns: minmax(0, 1fr);
+@include media-breakpoint-up(xl) {
+  .split > :first-child:not(:only-child) {
+    padding-right: 28px;
   }
 
-  .split > :first-child {
-    padding-right: 0;
+  .split > :last-child:not(:only-child) {
+    width: 320px;
+    padding: 0 0 0 28px;
+    margin-top: 0;
+    border-top: none;
+    border-left: 1px solid var(--border);
+    min-height: 100%;
+  }
+}
+
+// Pantallas grandes: la columna lateral gana algo de aire
+@include media-breakpoint-up(xxl) {
+  .split > :last-child:not(:only-child) {
+    width: 360px;
+    padding-left: 36px;
   }
 
-  .split > :last-child {
-    padding: 28px 0 0;
-    margin-top: 28px;
-    border-left: none;
-    border-top: 1px solid var(--border);
+  .split > :first-child:not(:only-child) {
+    padding-right: 36px;
   }
 }
 
 // Cifras en línea separadas por divisores (resúmenes)
+// Con la rejilla de Bootstrap:
+//   <div class="figures row g-0"> <div class="figure col-6 col-md">…</div> … </div>
 .figures {
-  display: flex;
-  flex-wrap: wrap;
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
 
 .figure {
-  flex: 1;
-  min-width: 150px;
   padding: 14px 18px;
-  border-right: 1px solid var(--border);
 }
 
-.figure:last-child {
-  border-right: none;
+@include media-breakpoint-up(md) {
+  .figure:not(:last-child) {
+    border-right: 1px solid var(--border);
+  }
+}
+
+// Móvil: cifras en rejilla de 2 (col-6) o apiladas (col-12) con divisores
+@include media-breakpoint-down(md) {
+  .figure.col-6:nth-child(odd) {
+    border-right: 1px solid var(--border);
+  }
+
+  .figure.col-6:nth-child(n + 3),
+  .figure.col-12 + .figure.col-12 {
+    border-top: 1px solid var(--border);
+  }
+
+  .figure {
+    padding: 12px 14px;
+  }
 }
 
 .figure .value {
@@ -519,8 +556,11 @@ textarea {
   gap: 6px;
 }
 
-.totals .row {
+.totals > * {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 8px;
 }
 
 .totals .total {
@@ -624,6 +664,23 @@ textarea {
 .auth-form h1 {
   font-size: 17px;
   font-weight: 600;
+}
+
+// Móvil: el formulario empieza bajo el enlace "Volver" en lugar de centrarse
+@include media-breakpoint-down(sm) {
+  .auth {
+    place-items: start center;
+    padding: 68px 16px 32px;
+  }
+
+  .auth-volver {
+    top: 16px;
+    left: 12px;
+  }
+
+  .auth-form {
+    padding: 22px 18px;
+  }
 }
 
 .auth-alt {

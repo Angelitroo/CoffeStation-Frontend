@@ -52,10 +52,10 @@
         <div class="titulo-bloque">
           <h2>{{ c.nombre }}</h2>
         </div>
-        <div class="rejilla">
+        <div class="rejilla row gx-5">
           @for (p of productos; track p.id) {
             @if (p.activo && p.categoria === c.nombre) {
-              <app-productocard [producto]="p" />
+              <app-productocard class="col-12 col-lg-6" [producto]="p" />
             }
           }
         </div>

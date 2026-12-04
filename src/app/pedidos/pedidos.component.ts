@@ -14,4 +14,6 @@ import { Pedido } from '../models/Pedido';
 export class PedidosComponent {
   // data.pedidos — GET /pedidos: un cliente solo ve los suyos
   pedidos = input.required<Pedido[]>();
+  // data.eliminar (solo ADMIN): botón para eliminar el pedido
+  eliminar = input(false);
 }

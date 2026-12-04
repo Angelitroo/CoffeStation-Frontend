@@ -12,7 +12,7 @@ import { MenuclienteComponent } from './menus/menucliente.component';
 // data.title   → título de la cabecera
 // data.accion  → botón principal de la cabecera (solo en las ramas cuyo rol puede hacerlo)
 // data.pedidos → pedidos que ve el usuario (un CLIENTE solo los suyos)
-// data.editar, data.gestionar, data.cambiarEstado, data.cliente → qué muestra la vista
+// data.editar, data.gestionar, data.cambiarEstado, data.cliente, data.eliminar → qué muestra la vista
 
 const pedidos = () => import('./pedidos/pedidos.component').then((m) => m.PedidosComponent);
 const pedidoDetalle = () => import('./pedidodetalle/pedidodetalle.component').then((m) => m.PedidodetalleComponent);
@@ -55,7 +55,7 @@ export const routes: Routes = [
       {
         path: 'pedidos',
         title: 'Pedidos · CoffeStation',
-        data: { title: 'Pedidos', pedidos: PEDIDOS },
+        data: { title: 'Pedidos', pedidos: PEDIDOS, eliminar: true },
         loadComponent: pedidos,
       },
       {

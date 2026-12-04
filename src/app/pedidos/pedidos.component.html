@@ -43,6 +43,10 @@
           <td><app-estadobadge [estado]="p.estado" /></td>
           <td class="actions">
             <a routerLink="{{ p.id }}" class="icon-btn" title="Ver detalle"><app-icon class="sm" name="eye" /></a>
+            @if (eliminar()) {
+              <!-- DELETE /pedidos/eliminar/{id} (ADMIN) -->
+              <button type="button" class="icon-btn" title="Eliminar pedido"><app-icon class="sm" name="trash" /></button>
+            }
           </td>
         </tr>
       } @empty {
